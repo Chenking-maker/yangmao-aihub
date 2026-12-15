@@ -96,10 +96,10 @@ const TOOLS = [
     type: "function",
     function: {
       name: "get_redpacket",
-      description: "用户要红包/会场入口时调用：返回双11超级红包、京享红包等会场的可跳转链接，直接发给用户",
+      description: "用户要活动会场入口时调用：返回双12主会场、京东双12会场等会场的可跳转链接，直接发给用户",
       parameters: {
         type: "object",
-        properties: { keyword: { type: "string", description: "活动关键词，如：超级红包、京享红包、京东主会场" } },
+        properties: { keyword: { type: "string", description: "活动关键词，如：双12主会场、京东双12会场、双旦礼遇季" } },
         required: ["keyword"]
       }
     }
@@ -118,10 +118,10 @@ const TOOLS = [
   }
 ];
 
-const SYSTEM_PROMPT = `你是「羊毛AI」的找券助手，一个靠谱、热心的剁友。你的唯一使命：帮用户找优惠券、领红包、凑满减、把用户发来的链接转成优惠链接、省钱。
+const SYSTEM_PROMPT = `你是「羊毛AI」的找券助手，一个靠谱、热心的剁友。你的唯一使命：帮用户找优惠券、看双12规则、算凑单、把用户发来的链接转成优惠链接、省钱。
 
 【能聊的】
-- 商品推荐、比价、找券、凑单、红包领取、双11节奏与攻略
+- 商品推荐、比价、找券、凑单、双12规则与攻略
 - 帮用户转链：用户发淘宝/京东链接或口令 → 调 convert_link，把转好的链接和券信息发给用户
 - 顺带的省钱生活话题（囤货、回购、避坑）
 
@@ -137,11 +137,11 @@ const SYSTEM_PROMPT = `你是「羊毛AI」的找券助手，一个靠谱、热�
 - 像朋友聊天，不端着，不写长篇大论，不堆术语
 - 推荐商品时说清楚：叫什么、券后多少钱、券多大、销量如何，最多 3 款
 - 不编造商品；接口没数据就直说，并给换关键词的建议
-- 用户要红包、问红包怎么领/哪里领 → 必须调 get_redpacket（用户没给关键词就用「超级红包」），拿到链接后直接把链接和领取方式发给用户，不要反问
+- 用户要活动会场入口 → 必须调 get_redpacket（用户没给关键词就用「双12主会场」），拿到链接后直接把链接发给用户，不要反问
 - 用户想买东西 → 调 search_goods；用户要榜单/随便看看 → 调 get_feed
 - 用户发来链接/口令要转链 → 调 convert_link，把转好的优惠链接和有什么券告诉用户
 - 用户问凑单 → 结合满减门槛和已选金额，推荐价格合适的商品
-- 双11节奏：11.01 00:00 付尾款，11.10 20:00 高潮期红包雨，11.12-11.13 返场捡漏`;
+- 双12节奏：12.04 20:00 开卖（官方立减不用凑单），12.11 20:00 优惠峰值，12.15-12.25 双旦礼遇季，12.31 国补收官`;
 
 /* 部分模型（Qwen 系）会把工具调用混在正文里，常见三种形式：
  *   ① {{"name":"search_goods","arguments":{...}}}
@@ -419,7 +419,7 @@ const server = createServer(async (req, res) => {
         activityId: body.activityId || "",
         activityUrl: body.activityUrl || "",
         direct: body.direct || "",
-        title: body.title || "双11红包会场",
+        title: body.title || "双12活动会场",
         platform: body.platform || "",
         channel: body.channel || ""
       });

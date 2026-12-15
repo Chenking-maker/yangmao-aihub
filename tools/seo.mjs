@@ -18,7 +18,7 @@ const MARK = "<!-- seo:auto -->";
 const PAGES = {
   "index.html": {
     loc: "/",
-    kw: "薅羊毛,优惠券,隐藏优惠券,双11红包,超级红包口令,天猫优惠券,淘宝优惠券怎么领,凑单神器,好价榜,9.9包邮,AI找券,省钱APP,网购省钱",
+    kw: "薅羊毛,优惠券,隐藏优惠券,双12官方立减,天猫优惠券,淘宝优惠券怎么领,凑单神器,好价榜,9.9包邮,AI找券,省钱APP,网购省钱",
     type: "website",
     priority: "1.0"
   },
@@ -36,31 +36,31 @@ const PAGES = {
   },
   "daily.html": {
     loc: "/daily.html",
-    kw: "省钱日报,每天省多少,网购省钱统计,优惠汇总,双11省钱,省钱记录,昨天省了多少",
+    kw: "省钱日报,每天省多少,网购省钱统计,优惠汇总,双12省钱,省钱记录,昨天省了多少",
     type: "website",
     priority: "0.7"
   },
   "collection.html": {
     loc: "/collection.html",
-    kw: "双11红包会场,超级红包入口,美团外卖红包,美团闪购优惠,本地生活优惠,到店优惠券,红包天天领",
+    kw: "双12活动会场,京东双12会场,美团外卖券,美团闪购优惠,本地生活优惠,到店优惠券,天天省钱",
     type: "website",
     priority: "0.9"
   },
   "coutao.html": {
     loc: "/coutao.html",
-    kw: "凑单工具,跨店满减怎么算,双11凑单技巧,满200减25,凑单计算器,凑单免运费",
+    kw: "凑单工具,跨店满减怎么算,双12凑单技巧,满200减25,凑单计算器,凑单免运费",
     type: "website",
     priority: "0.8"
   },
   "xhd.html": {
     loc: "/xhd.html",
-    kw: "消灭小红包,9.9包邮,小红包怎么花,低价好物,包邮商品,小红包专区",
+    kw: "9.9包邮好物,低价好物,包邮商品,券后好价",
     type: "website",
     priority: "0.8"
   },
   "coin.html": {
     loc: "/coin.html",
-    kw: "淘金币互助,淘金币怎么获得,双11淘金币,淘金币兑换红包,淘金币瓜分",
+    kw: "淘金币互助,淘金币怎么获得,淘金币攒能量,淘金币瓜分",
     type: "website",
     priority: "0.7"
   },
@@ -98,7 +98,7 @@ function buildTags(file, cfg, title, desc) {
         "@id": SITE + "/#website",
         url: SITE + "/",
         name: BRAND,
-        description: "搭上 AI 最智能的模型，让羊毛不再传统。对话找券、领红包、凑单、实时线报，全站免费。",
+        description: "搭上 AI 最智能的模型，让羊毛不再传统。对话找券、看双12规则、算凑单、看实时线报，全站免费。",
         inLanguage: "zh-CN"
       },
       {
@@ -116,7 +116,7 @@ function buildTags(file, cfg, title, desc) {
         applicationCategory: "ShoppingApplication",
         operatingSystem: "Web",
         url: SITE + "/",
-        description: "AI 找券 / 领红包 / 凑单 / 实时线报 一站式省钱工具",
+        description: "AI 找券 / 双12活动会场 / 凑单 / 实时线报 一站式省钱工具",
         offers: { "@type": "Offer", price: "0", priceCurrency: "CNY" }
       }
     ]
