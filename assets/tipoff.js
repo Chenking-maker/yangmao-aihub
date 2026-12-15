@@ -273,7 +273,7 @@
          * 审核通过后 jdApi 变 true，这里自动回到转链流程。 */
         if (it.platform === "京东" && !JD_READY) {
           window.open(text, "_blank", "noopener");
-          W.toast("已打开京东链接 · 下单前记得领京享红包（搜 " + (RED_WORDS.jd || "限时福利295") + "）");
+          W.toast("已打开京东链接 · 点卡片可一键转成你的专属优惠链接");
           return;
         }
         btn.disabled = true;
@@ -575,32 +575,23 @@
     searchInput.addEventListener("keydown", function (e) { if (e.key === "Enter") doSearch(); });
   }
 
-  /* 红包密令（从 /api/links 拿，改口令不用改前端） */
-  var RED_WORDS = { tb: "", jd: "" };
   /* 京东联盟官方通道是否就绪（就绪 → 京东链接都能转成返利链接；
    * 没就绪 → 走快路径直接打开，不再傻等转链） */
   var JD_READY = false;
   apiGet("/api/links").then(function (L) {
-    if (L && L.tbRedWord) RED_WORDS.tb = L.tbRedWord;
-    if (L && L.jdRedWord) RED_WORDS.jd = L.jdRedWord;
     JD_READY = !!(L && L.jdApi);
-  }).catch(function () { /* 拿不到就用页面里的兜底文案 */ });
+  }).catch(function () { /* 拿不到就走快路径 */ });
 
-  /* 分类提示条：淘宝系 tab 显超级红包密令、京东 tab 显京享红包密令，其余提醒「先领红包再买」。
-   * 口令是配置驱动的（wrangler.toml 的 TB_RED_WORD / JD_RED_WORD），拿不到时用兜底值。 */
+  /* 分类提示条：双12 淘宝官方立减不用凑单；京东线报点卡片一键转专属优惠链接。 */
   function paintTip(tab) {
     var el = $("wireTip");
     if (!el) return;
-    var tbw = RED_WORDS.tb || "粉丝红包13133";
-    var jdw = RED_WORDS.jd || "限时福利295";
     if (tab.key === "jd") {
-      el.innerHTML = '🧧 下单前先领 <b>京享红包</b>：京东 APP 搜密令「<b>' + W.esc(jdw) + '</b>」，红包和券一起用更便宜';
-    } else if (tab.key === "all" || tab.key === "by" || tab.key === "tb") {
-      el.innerHTML = '🧧 <b>先搜口令再买更划算</b> —— 淘宝 APP 搜「<b>' + W.esc(tbw) + '</b>」领超级红包，线报里的券叠加上红包一起用更便宜';
+      el.innerHTML = '🛒 京东线报 · 点卡片一键转成你的专属优惠链接，下单更省';
     } else if (tab.key === "fz") {
-      el.innerHTML = '🧧 飞猪线报更新慢，这里保留最近 10 天 —— 领了红包再买更省钱';
+      el.innerHTML = '✈️ 飞猪线报更新慢，这里保留最近 10 天 —— 好价先到先得';
     } else {
-      el.innerHTML = '🧧 记得领了红包再买更省钱 —— 淘宝 APP 搜「<b>' + W.esc(tbw) + '</b>」领超级红包';
+      el.innerHTML = '🏷️ 双12 官方立减不用凑单 · 点线报里的商品卡一键转成你的专属优惠链接';
     }
   }
 

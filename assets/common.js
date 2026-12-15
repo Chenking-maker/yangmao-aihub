@@ -1,6 +1,6 @@
 /* 羊毛AIHUB · 跨页面共享逻辑
- * 提供：API 配置、Toast、顶部导航（超级红包/AI找券/首页/线报广场/羊毛集合）、
- *       商品卡与领券（首页/线报/凑单/消灭小红包共用）、红包打开、服务连通性提示
+ * 提供：API 配置、Toast、顶部导航（AI找券/首页/线报广场/羊毛集合）、
+ *       商品卡与领券（首页/线报/凑单/9.9好物共用）、服务连通性提示
  * 所有页面先引入本文件，再引入各自的业务脚本。优惠字段从前端可见，佣金字段从不经前端。
  */
 (function (global) {
@@ -453,18 +453,15 @@
       '<button class="nav-burger" id="navBurger" type="button" aria-label="打开导航菜单" title="导航菜单">' + BURGER_ICO + '</button>' +
       '<a class="nav-brand" href="index.html">' + LOGO_SVG + '<span>羊毛AIHUB</span></a>' +
       '<nav class="nav-links">' +
-        '<a class="rp-mini" id="rpMini" title="领取淘宝双11超级红包">🧧 超级红包</a>' +
         '<a href="index.html" class="' + (active === "home" ? "active" : "") + '">首页</a>' +
         '<a href="chat.html" class="' + (active === "chat" ? "active" : "") + '">AI 找券</a>' +
         '<a href="tipoff.html" class="' + (active === "tipoff" ? "active" : "") + '">线报广场</a>' +
         '<a href="collection.html" class="' + (active === "coll" ? "active" : "") + '">羊毛集合</a>' +
       '</nav>';
-    var rmp = $("rpMini");
-    if (rmp) rmp.addEventListener("click", function () { openTbRedpacket(); });
     initSideDrawer();
   }
 
-  /* ================= 红包 / 会场 ================= */
+  /* ================= 会场 ================= */
   function findActivity(list, kw) {
     for (var i = 0; i < list.length; i++) {
       if (list[i].name.indexOf(kw) > -1) return list[i];
@@ -524,37 +521,6 @@
       });
     });
   }
-  function openTbRedpacket() {
-    toast("正在打开淘宝超级红包…");
-    apiGet("/api/activities").then(function (list) {
-      if (Array.isArray(list) && list.length) {
-        var a = findActivity(list, "超级红包") || findActivity(list, "红包");
-        if (a) openActivity(a);
-        else window.open("https://www.taobao.com", "_blank", "noopener");
-      } else { toast("打开淘宝 APP 搜索「超级红包」即可领取"); }
-    }).catch(function () { toast("打开淘宝 APP 搜索「超级红包」即可领取"); });
-  }
-  /* 京享红包：配了自己的固定推广链接就直接开（返利 100% 归自己），否则回落到会场转链 */
-  function openJdRedpacket() {
-    apiGet("/api/links").then(function (L) {
-      if (L && L.jdRed) {
-        toast("已打开你的京东返利红包入口");
-        window.open(L.jdRed, "_blank", "noopener");
-        return;
-      }
-      openJdRedpacketViaActivity();
-    }).catch(function () { openJdRedpacketViaActivity(); });
-  }
-  function openJdRedpacketViaActivity() {
-    apiGet("/api/activities").then(function (list) {
-      if (Array.isArray(list) && list.length) {
-        var a = findActivity(list, "京享红包") || findActivity(list, "京东");
-        if (a) openActivity(a);
-        else window.open("https://www.jd.com", "_blank", "noopener");
-      } else { toast("打开京东 APP 搜索「京享红包」即可领取"); }
-    }).catch(function () { toast("打开京东 APP 搜索「京享红包」即可领取"); });
-  }
-
   /* ---- AI 选品服务连通性提示 ----
    * 连不上本地/线上 API 时，在页面顶部显示醒目提示，
    * 避免首页悄悄回退演示数据、线报页显示"网络开小差"造成困惑。 */
@@ -624,9 +590,7 @@
       { href: "star.html", label: "我的星标宝贝", key: "star", badge: "star",
         icon: '<path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z"/>' }
     ] },
-    { group: "红包专区", items: [
-      { href: "index.html#redpacket", label: "双11 红包入口", key: "rp",
-        icon: '<path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>' },
+    { group: "活动", items: [
       { href: "index.html#activities", label: "活动会场", key: "act",
         icon: '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>' }
     ] },
@@ -635,9 +599,9 @@
         icon: '<path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>' },
       { href: "coutao.html", label: "凑单工具", key: "coutao",
         icon: '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/><line x1="14" y1="18" x2="16" y2="18"/>' },
-      { href: "xhd.html", label: "消灭小红包", key: "xhd",
+      { href: "xhd.html", label: "9.9包邮好物", key: "xhd",
         icon: '<path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>' },
-      { href: "index.html#calendar", label: "双11 日历", key: "cal",
+      { href: "index.html#calendar", label: "双12 日历", key: "cal",
         icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>' }
     ] },
     { group: "榜单", items: [
@@ -746,8 +710,7 @@
     toast: toast, copyText: copyText, esc: esc, LOGO_SVG: LOGO_SVG,
     buildTopnav: buildTopnav, buildPageSidebar: buildPageSidebar,
     openActivity: openActivity,
-    openTbRedpacket: openTbRedpacket, openJdRedpacket: openJdRedpacket,
-    findActivity: findActivity,
+
     fmtSales: fmtSales, saveOf: saveOf, picUrl: picUrl,
     imgThumb: imgThumb, imgUrl: imgUrl, bindImgFallback: bindImgFallback,
     productCard: productCard, openCoupon: openCoupon, copyTaoword: copyTaoword,

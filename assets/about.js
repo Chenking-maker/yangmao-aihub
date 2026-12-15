@@ -15,7 +15,7 @@
       ico: "📮",
       name: "微博",
       id: "省钱作业君",
-      desc: "双11 攻略 · 捡漏心得 · 日常碎碎念",
+      desc: "双12 攻略 · 捡漏心得 · 日常碎碎念",
       url: "https://s.weibo.com/user?q=" + encodeURIComponent("省钱作业君"),
       btn: "去微博关注 ›"
     },

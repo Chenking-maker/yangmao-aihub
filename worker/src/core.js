@@ -92,7 +92,7 @@ export async function hdkItemDetail(env, itemid) {
   return normalizeProduct(d);
 }
 
-/* 消灭小红包：9.9 包邮榜里券后价低于 9.9 的商品（红包可直接抵掉的那种） */
+/* 9.9 包邮好物：9.9 包邮榜里券后价低于 9.9 的商品 */
 export async function hdkXhdList(env) {
   var url = HDK_BASE + "/column?apikey=" + encodeURIComponent(env.HDK_APIKEY) +
     "&type=2&back=50";
@@ -146,7 +146,7 @@ export async function hdkJdRelink(env, materialId, couponUrl) {
   return null;
 }
 
-/* ================= 活动 / 红包会场 ================= */
+/* ================= 活动会场 ================= */
 
 /* 好单库活动中心 platform 码（实测自 /openapi/activity_list?cat_id=111）
  * 1 淘宝 · 2 京东 · 3 拼多多 · 4 抖音 · 5 美团 · 6 美团(外卖/到店)
@@ -270,7 +270,7 @@ async function jdConference(env, activityUrl, title) {
   return null;
 }
 
-/* ---- 会场/红包「固定链接」缓存 ----
+/* ---- 会场「固定链接」缓存 ----
  * 会场入口转链一次就够了：同一个活动在整个活动周期用的是同一条推广链接，
  * 没必要每次点击都重新转 —— 直接复用（12 小时），既快又省上游调用。
  * 实时性强的（实时线报、商品、好价榜）一律保持实时转链，绝不走这里。 */
@@ -319,7 +319,7 @@ function fixedLink(env, name, platform) {
   return "";
 }
 
-/* 给前端用的「我的固定推广链接」清单（红包按钮、口令复制都从这里取）。
+/* 给前端用的「我的固定推广链接」清单（会场入口从这里取）。
  * 这些都是推广链接，本来就是给人点的，暴露无风险；密钥不在这里。 */
 export function fixedLinks(env) {
   env = env || {};
@@ -348,7 +348,7 @@ export async function relayActivity(env, opts) {
   opts = opts || {};
   var aid = String(opts.activityId || "");
   var raw = String(opts.activityUrl || "");
-  var name = String(opts.title || "双11红包会场");
+  var name = String(opts.title || "双12活动会场");
   if (name.length < 8) name = name + "会场入口领取";
 
   var ck = aid || raw || name;
@@ -1030,7 +1030,7 @@ export async function convertLink(env, text) {
       url: jdFallback,
       couponUrl: m.couponUrl,
       note: (jdFallback
-        ? "京东链接可以直接打开，下单前记得领京享红包" + why + "；返利通道升级后自动生效"
+        ? "京东链接可以直接打开，点卡片可一键转成专属优惠链接" + why + "；返利通道升级后自动生效"
         : "这条京东链接暂时转不了，换一个试试" + why)
     };
   }

@@ -89,7 +89,7 @@
     extra.className = "daily-card wide";
     extra.innerHTML = '<div class="dc-k">线报 & 会场</div>' +
       '<div class="dc-v">' + d.wires + '<span class="dc-u">条线报</span></div>' +
-      '<div class="dc-s">最近 24 小时；另有 ' + d.activities + ' 个红包/活动会场可领，其中 <b>' + d.rebateActivities + '</b> 个走你的专属优惠通道</div>';
+      '<div class="dc-s">最近 24 小时；另有 ' + d.activities + ' 个活动会场可参与，其中 <b>' + d.rebateActivities + '</b> 个走你的专属优惠通道</div>';
     box.appendChild(extra);
 
     /* TOP 榜 */

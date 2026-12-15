@@ -1,4 +1,4 @@
-/* 羊毛AIHUB · 消灭小红包专区 v2.2
+/* 羊毛AIHUB · 9.9 包邮好物专区 v2.26
  * 数据：/api/xhd（9.9 包邮榜里券后价低于 9.9 的商品，按到手价从低到高）
  * 领券购买统一走 /api/coupon（ratesurl 转链，带用户归因参数）
  */
@@ -22,7 +22,7 @@
       var card = W.productCard(p);
       var badge = document.createElement("div");
       badge.className = "xhd-badge";
-      badge.textContent = "🧧 红包可抵";
+      badge.textContent = "💰 券后好价";
       card.querySelector(".pcard-price").appendChild(badge);
       grid.appendChild(card);
     });

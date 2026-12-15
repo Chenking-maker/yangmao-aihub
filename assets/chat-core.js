@@ -1,6 +1,6 @@
 /* 羊毛AIHUB · 共享对话核心 v2.3
  * index.html（紧凑版）与 chat.html（放大版）共用同一套多轮对话逻辑：
- * 多轮上下文 / 商品卡 / 红包卡 / 转链卡 / 无 LLM 降级实时检索 / ?q= 预填
+ * 多轮上下文 / 商品卡 / 转链卡 / 无 LLM 降级实时检索 / ?q= 预填
  * 用法：
  *   WOOL.mountChat({
  *     body: "chatBody", input: "chatInput", send: "chatSend",
@@ -20,7 +20,7 @@
   var DEFAULT_CHIPS = [
     "给爸妈买 200 元以内的纯牛奶",
     "9.9 包邮有什么值得买",
-    "双11 超级红包怎么领",
+    "双12 官方立减怎么算",
     "满200减25怎么凑单",
     "聚划算今天有什么好价",
     "把淘宝链接转成我的优惠链接"
@@ -44,7 +44,7 @@
         '<div class="chat-welcome">' +
           '<div class="welcome-emoji">🐑</div>' +
           '<div class="big">想买什么，跟羊毛AI 说一声</div>' +
-          '<div class="sub">帮你找隐藏优惠券、领双11 红包、算凑单；发淘宝/京东链接，还能直接转成你的优惠链接。全免费。</div>' +
+          '<div class="sub">帮你找隐藏优惠券、看双12 规则、算凑单；发淘宝/京东链接，还能直接转成你的优惠链接。全免费。</div>' +
           '<div class="welcome-chips">' +
             chips.map(function (q) { return '<button class="wchip">' + W.esc(q) + '</button>'; }).join("") +
           '</div>' +

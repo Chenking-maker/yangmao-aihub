@@ -1,5 +1,5 @@
 /* 羊毛AIHUB · 羊毛集合 v2.1
- * 红包/会场：/api/activities（前端统一呈现，不暴露第三方名）
+ * 活动会场：/api/activities（前端统一呈现，不暴露第三方名）
  * 本地生活：占位卡片，待对接聚合优惠平台
  */
 (function () {
@@ -14,7 +14,7 @@
 
   var PLATFORMS = { "1": "淘宝", "2": "京东", "3": "拼多多", "4": "抖音", "5": "美团" };
 
-  /* ---- 红包 / 会场 ---- */
+  /* ---- 活动会场 ---- */
   var collGrid = $("collGrid");
   function actStarItem(a) {
     return {
@@ -32,13 +32,13 @@
   function renderActivities(list) {
     collGrid.innerHTML = "";
     (list || []).forEach(function (a) {
-      var hot = (a.name && (a.name.indexOf("红包") > -1 || a.name.indexOf("主会场") > -1));
+      var hot = (a.name && a.name.indexOf("主会场") > -1);
       var el = document.createElement("div");
       el.className = "coll-card" + (hot ? " hot" : "");
       el.innerHTML =
         '<div class="coll-top"><span class="coll-pf">' + W.esc(a.platform || PLATFORMS[String(a.platform)] || "活动") + '</span>' +
         '<span class="coll-name">' + W.esc(a.name || "活动会场") + '</span></div>' +
-        '<div class="coll-desc">' + W.esc(a.period || "双11 全周期可参与") +
+        '<div class="coll-desc">' + W.esc(a.period || "双12 可参与") +
           (a.rebate ? ' <span class="rebate-dot">专属优惠</span>' : (a.needAuth ? ' <span class="rebate-dot soon">未配返利</span>' : '')) + '</div>' +
         '<button class="coll-btn">进入领取 ›</button>';
       el.querySelector(".coll-top").appendChild(W.starBtn(actStarItem(a)));
@@ -50,7 +50,7 @@
   }
   apiGet("/api/activities").then(function (list) {
     if (Array.isArray(list) && list.length) renderActivities(list);
-    else collGrid.innerHTML = '<div class="empty-note">红包会场加载中，稍后再试</div>';
+    else collGrid.innerHTML = '<div class="empty-note">活动会场加载中，稍后再试</div>';
   }).catch(function () {
     collGrid.innerHTML = '<div class="empty-note">网络开小差了，刷新页面试试</div>';
   });
@@ -62,8 +62,8 @@
   function lifeFallback() {
     lifeGrid.innerHTML = "";
     var LIFE = [
-      { name: "美团", sub: "外卖 / 到店", ico: "🍜", desc: "外卖红包、到店套餐优惠" },
-      { name: "饿了么", sub: "外卖", ico: "🥡", desc: "超级会员、红包优惠" },
+      { name: "美团", sub: "外卖 / 到店", ico: "🍜", desc: "外卖券、到店套餐优惠" },
+      { name: "饿了么", sub: "外卖", ico: "🥡", desc: "超级会员、优惠券" },
       { name: "电影票", sub: "购票", ico: "🎬", desc: "影票购票优惠" },
       { name: "打车出行", sub: "打车", ico: "🚕", desc: "打车券、行程优惠" }
     ];

@@ -20,14 +20,14 @@
   var headCount = $("starHeadCount");
   var picked = {};   // k -> true
 
-  var TYPE_NAME = { product: "好价商品", wire: "实时线报", wirelink: "线报好物", activity: "红包会场", life: "本地生活" };
+  var TYPE_NAME = { product: "好价商品", wire: "实时线报", wirelink: "线报好物", activity: "活动会场", life: "本地生活" };
   var TYPE_ICO = { product: "🛍️", wire: "📡", wirelink: "🔗", activity: "🧧", life: "🍜" };
   var FILTERS = [
     { k: "all", label: "全部" },
     { k: "product", label: "🛍️ 好价商品" },
     { k: "wirelink", label: "🔗 线报好物" },
     { k: "wire", label: "📡 实时线报" },
-    { k: "activity", label: "🧧 红包会场" },
+    { k: "activity", label: "🎁 活动会场" },
     { k: "life", label: "🍜 本地生活" }
   ];
   var filter = "all";
@@ -219,7 +219,7 @@
     return el;
   }
 
-  /* ---------- 普通宝贝卡（好价商品 / 线报好物 / 红包会场 / 本地生活） ---------- */
+  /* ---------- 普通宝贝卡（好价商品 / 线报好物 / 活动会场 / 本地生活） ---------- */
   function starCard(it) {
     var el = document.createElement("div");
     el.className = "star-card" + (picked[it.k] ? " pick" : "");

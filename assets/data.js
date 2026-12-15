@@ -1,4 +1,4 @@
-/* 羊毛Hub 数据 — 演示兜底数据 + 活动清单 + 双11 日历
+/* 羊毛Hub 数据 — 演示兜底数据 + 活动清单 + 双12 日历
  * 接口联通后由 /api/feed、/api/search、/api/activities 实时替换；此文件仅离线兜底
  * 注意：不含任何佣金字段（前端不展示佣金）
  */
@@ -21,14 +21,13 @@ window.PRODUCTS = [
 
 /* 活动入口（来源：好单库活动中心） */
 window.ACTIVITIES = [
-  { name: "双11超级红包", platform: "淘宝", time: "09.29 - 11.14", desc: "双11 超级红包会场，每天可领，下单直接抵现", hot: true },
-  { name: "11.11 京享红包", platform: "京东", time: "10.12 - 11.14", desc: "京东双11 京享红包，全品类通用", hot: true },
-  { name: "京东双11主会场", platform: "京东", time: "10.12 - 11.15", desc: "京东双11 主会场入口，大牌低价", hot: true },
-  { name: "天天领红包", platform: "淘宝", time: "长期", desc: "全场景通用红包，每天都能领", hot: false },
-  { name: "1元好礼", platform: "淘宝", time: "09.23 - 11.13", desc: "1 元购好物专场，新客专享", hot: false },
-  { name: "抖音商城双11好物节", platform: "抖音", time: "10.13 - 11.11", desc: "抖音电商双11 好物节会场", hot: false },
-  { name: "抖音电商超级补贴", platform: "抖音", time: "10.13 起", desc: "超级补贴限时享，官方直补", hot: false },
-  { name: "美团外卖节", platform: "美团", time: "长期", desc: "外卖红包节，天天有券", hot: false },
+  { name: "天猫双12主会场", platform: "淘宝", time: "12.04 - 12.14", desc: "双12 官方立减，单件直减无需凑单", hot: true },
+  { name: "双旦礼遇季", platform: "淘宝", time: "12.15 - 12.25", desc: "双12 接续会场，官方立减持续", hot: true },
+  { name: "京东双12主会场", platform: "京东", time: "12.04 - 12.13", desc: "现货直降，跨店满减可叠加", hot: true },
+  { name: "京东领券中心", platform: "京东", time: "长期", desc: "全品类券加码领取", hot: false },
+  { name: "1元好礼", platform: "淘宝", time: "长期", desc: "1 元购好物专场，新客专享", hot: false },
+  { name: "抖音年终狂欢季", platform: "抖音", time: "12.05 - 12.31", desc: "一件直降，官方立减", hot: false },
+  { name: "美团外卖节", platform: "美团", time: "长期", desc: "外卖优惠节，天天有券", hot: false },
   { name: "吃喝玩乐每日福利", platform: "美团", time: "长期", desc: "到店餐饮、休闲娱乐优惠", hot: false },
   { name: "甄选好店优惠专享", platform: "淘宝", time: "长期", desc: "精选好店专属优惠", hot: false },
   { name: "闪购品牌日", platform: "闪购", time: "长期", desc: "闪购品牌日，单单有福利", hot: false },
@@ -39,11 +38,11 @@ window.ACTIVITIES = [
   { name: "来闪购一下赢免单", platform: "闪购", time: "长期", desc: "闪购免单福利活动", hot: false }
 ];
 
-/* 双11 日历 */
+/* 双12 日历 */
 window.CALENDAR = [
-  { date: "10.15 - 10.31", name: "预售付定金", desc: "定金膨胀，锁价双11", state: "past" },
-  { date: "11.01 00:00", name: "付尾款", desc: "前 N 名免单，尾款半价", state: "active" },
-  { date: "11.01 - 11.10", name: "品类日轮动", desc: "每天一个品类主场", state: "" },
-  { date: "11.10 20:00", name: "高潮期", desc: "超级红包雨，跨店满减", state: "" },
-  { date: "11.12 - 11.13", name: "返场捡漏", desc: "补货返场，最后低价", state: "" }
+  { date: "12.04 20:00", name: "双12 开卖", desc: "官方立减，单件直减不用凑单", state: "past" },
+  { date: "12.11 20:00", name: "优惠峰值", desc: "大额品类券集中放量", state: "past" },
+  { date: "12.14 23:59", name: "双12 收官", desc: "主会场结束，捡漏返场", state: "past" },
+  { date: "12.15 - 12.25", name: "双旦礼遇季", desc: "接续双12，官方立减持续", state: "active" },
+  { date: "12.31", name: "国补收官", desc: "以旧换新国补年底截止", state: "" }
 ];

@@ -1,4 +1,4 @@
-/* 羊毛AIHUB · 凑单工具 v2.21（今年规则：淘宝每满200减25）
+/* 羊毛AIHUB · 凑单工具 v2.26（2026 双12：京东满200减25；淘宝官方立减无需凑单）
  * 添加商品（粘贴链接解析 / 关键词搜索 / 手动）→ 已选列表算差额 → 智能补差推荐
  * 补差推荐走 /api/coutao/rec（服务端按差额向好单库商品筛选 API 要价格区间商品）
  * 已选列表持久化到 localStorage，刷新不丢
@@ -31,7 +31,7 @@
   function fmt(n) { return (Math.round(Number(n) * 100) / 100).toFixed(1).replace(/\.0$/, ""); }
 
   /* ---------- 状态 ---------- */
-  var LS_KEY = "wool-coutao-v2";   // v2：今年规则改成 200-25，旧 key（200-20）不迁移
+  var LS_KEY = "wool-coutao-v2";   // v2：2026 双12 默认京东 200-25，旧 key（200-20）不迁移
   var state = { items: [], rule: { per: 200, cut: 25 }, pool: [], poolLoaded: false, manualSeq: 0 };
 
   function save() {
@@ -390,7 +390,7 @@
   $("ctPer").addEventListener("input", function () { state.rule.per = Number(this.value) || 200; save(); syncPresets(); renderRecommend(); });
   $("ctCut").addEventListener("input", function () { state.rule.cut = Number(this.value) || 0; save(); syncPresets(); renderRecommend(); });
 
-  /* ---------- 平台预设（今年双11 各平台跨店满减，一键切换） ---------- */
+  /* ---------- 平台预设（2026 双12 京东跨店满减，一键切换） ---------- */
   document.querySelectorAll(".ct-preset").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var per = Number(btn.getAttribute("data-per")) || 200;

@@ -271,7 +271,7 @@ export async function coinPublish(env, opts) {
   let target = 0;
   if (kind === "team") {
     const name = String(opts.name || "").replace(/\s+/g, " ").trim().slice(0, 24);
-    if (!name) return { error: "给队伍起个名字吧（比如：双11 冲 1188 加抵金 3 人队）" };
+    if (!name) return { error: "给队伍起个名字吧（比如：冲 1188 加抵金 3 人队）" };
     target = Math.max(TEAM_MIN, Math.min(TEAM_MAX, Number(opts.target) || 3));
     note = name;
   }
